@@ -1,11 +1,12 @@
-import React from 'react'
+'use client'
+
 import Link from 'next/link'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
 import { TextEffect } from '@/components/motion-primitives/text-effect'
 import { AnimatedGroup } from '@/components/motion-primitives/animated-group'
-import { HeroHeader } from "@/components/header"
+import { HeroHeader } from './header'
 
 const transitionVariants = {
     item: {
@@ -59,20 +60,22 @@ export default function HeroSection() {
                                         opacity: 1,
                                         y: 0,
                                         transition: {
-                                            type: 'spring' as const,
+                                            type: 'spring',
                                             bounce: 0.3,
                                             duration: 2,
                                         },
                                     },
                                 },
                             }}
-                            className="mask-b-from-35% mask-b-to-90% absolute inset-0 top-56 -z-20 lg:top-32">
+                            className="absolute inset-0 top-0 -z-20">
                             <Image
-                                src="https://ik.imagekit.io/lrigu76hy/tailark/night-background.jpg?updatedAt=1745733451120"
+                                src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=3840&q=100"
                                 alt="background"
-                                className="hidden size-full dark:block"
-                                width="3276"
-                                height="4095"
+                                className="size-full object-cover"
+                                fill
+                                priority
+                                quality={100}
+                                unoptimized
                             />
                         </AnimatedGroup>
 
@@ -85,9 +88,9 @@ export default function HeroSection() {
                             <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
                                 <AnimatedGroup variants={transitionVariants}>
                                     <Link
-                                        href="/sign-up"
+                                        href="#link"
                                         className="hover:bg-background dark:hover:border-t-border bg-muted group mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 dark:border-t-white/5 dark:shadow-zinc-950">
-                                        <span className="text-foreground text-sm">Introducing Support for AI Models</span>
+                                        <span className="text-foreground text-sm">Introducing AI Workers for Your Business</span>
                                         <span className="dark:border-background block h-4 w-0.5 border-l bg-white dark:bg-zinc-700"></span>
 
                                         <div className="bg-background group-hover:bg-muted size-6 overflow-hidden rounded-full duration-500">
@@ -108,7 +111,7 @@ export default function HeroSection() {
                                     speedSegment={0.3}
                                     as="h1"
                                     className="mx-auto mt-8 max-w-4xl text-balance text-5xl max-md:font-semibold md:text-7xl lg:mt-16 xl:text-[5.25rem]">
-                                    Modern Solutions for Customer Engagement
+                                    AI Workers That Handle Your Tasks
                                 </TextEffect>
                                 <TextEffect
                                     per="line"
@@ -117,7 +120,7 @@ export default function HeroSection() {
                                     delay={0.5}
                                     as="p"
                                     className="mx-auto mt-8 max-w-2xl text-balance text-lg">
-                                    Highly customizable components for building modern websites and applications that look and feel the way you mean it.
+                                    Describe what you need, let AI workers automate it. From emails to social media, customer support to data analysis — your AI team works 24/7.
                                 </TextEffect>
 
                                 <AnimatedGroup
@@ -141,7 +144,7 @@ export default function HeroSection() {
                                             size="lg"
                                             className="rounded-xl px-5 text-base">
                                             <Link href="/sign-up">
-                                                <span className="text-nowrap">Start Building</span>
+                                                <span className="text-nowrap">Get Started Free</span>
                                             </Link>
                                         </Button>
                                     </div>
@@ -151,7 +154,7 @@ export default function HeroSection() {
                                         size="lg"
                                         variant="ghost"
                                         className="h-10.5 rounded-xl px-5">
-                                        <Link href="#demo">
+                                        <Link href="#link">
                                             <span className="text-nowrap">Request a demo</span>
                                         </Link>
                                     </Button>

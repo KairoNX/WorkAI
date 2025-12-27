@@ -1,6 +1,6 @@
 'use client'
 import { Logo } from '@/components/logo'
-import { Activity, Zap, Bot, Plug, MessageCircle } from 'lucide-react'
+import { Bot, Zap, Link2, Activity } from 'lucide-react'
 import DottedMap from 'dotted-map'
 import { Area, AreaChart, CartesianGrid } from 'recharts'
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
@@ -8,19 +8,15 @@ import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } f
 export default function FeaturesSection() {
     return (
         <section className="px-4 py-16 md:py-32">
-            <div className="mx-auto max-w-5xl text-center mb-16">
-                <h2 className="text-3xl font-bold md:text-5xl">AI Workers That Actually Work</h2>
-                <p className="text-muted-foreground mt-4 text-lg">Connect your tools, define your context, and let AI handle the rest.</p>
-            </div>
             <div className="mx-auto grid max-w-5xl border md:grid-cols-2">
                 <div>
                     <div className="p-6 sm:p-12">
                         <span className="text-muted-foreground flex items-center gap-2">
-                            <Plug className="size-4" />
-                            Smart Integrations
+                            <Bot className="size-4" />
+                            AI Workers
                         </span>
 
-                        <p className="mt-8 text-2xl font-semibold">Connect once, automate forever. Your tools, unified.</p>
+                        <p className="mt-8 text-2xl font-semibold">Intelligent AI agents that learn your workflows and handle tasks automatically.</p>
                     </div>
 
                     <div
@@ -28,7 +24,7 @@ export default function FeaturesSection() {
                         className="relative">
                         <div className="absolute inset-0 z-10 m-auto size-fit">
                             <div className="rounded-(--radius) bg-background z-1 dark:bg-muted relative flex size-fit w-fit items-center gap-2 border px-3 py-1 text-xs font-medium shadow-md shadow-zinc-950/5">
-                                <span className="text-lg">📧</span> Gmail synced • 12 new leads captured
+                                <span className="text-lg">🤖</span> AI completed 47 tasks today
                             </div>
                             <div className="rounded-(--radius) bg-background absolute inset-2 -bottom-2 mx-auto border px-3 py-4 text-xs font-medium shadow-md shadow-zinc-950/5 dark:bg-zinc-900"></div>
                         </div>
@@ -42,64 +38,43 @@ export default function FeaturesSection() {
                 <div className="overflow-hidden border-t bg-zinc-50 p-6 sm:p-12 md:border-0 md:border-l dark:bg-transparent">
                     <div className="relative z-10">
                         <span className="text-muted-foreground flex items-center gap-2">
-                            <Bot className="size-4" />
-                            AI Workers
+                            <Link2 className="size-4" />
+                            Connect Your Tools
                         </span>
 
-                        <p className="my-8 text-2xl font-semibold">Your AI workers handle DMs, emails, and follow-ups automatically.</p>
+                        <p className="my-8 text-2xl font-semibold">Seamlessly integrate with Slack, Gmail, Notion, and 100+ other apps.</p>
                     </div>
                     <div
                         aria-hidden
                         className="flex flex-col gap-8">
                         <div>
                             <div className="flex items-center gap-2">
-                                <span className="flex size-5 rounded-full border bg-blue-100 dark:bg-blue-900">
-                                    <MessageCircle className="m-auto size-3 text-blue-600" />
-                                </span>
-                                <span className="text-muted-foreground text-xs">Instagram DM • 2 min ago</span>
-                            </div>
-                            <div className="rounded-(--radius) bg-background mt-1.5 w-3/5 border p-3 text-xs">Hey! I saw your post about pricing. Can you tell me more?</div>
-                        </div>
-
-                        <div>
-                            <div className="flex items-center gap-2 justify-end">
-                                <span className="text-muted-foreground text-xs">AI Worker replied</span>
                                 <span className="flex size-5 rounded-full border">
                                     <Logo className="m-auto size-3" />
                                 </span>
+                                <span className="text-muted-foreground text-xs">Work AI</span>
                             </div>
-                            <div className="rounded-(--radius) mb-1 ml-auto w-3/5 bg-black p-3 text-xs text-white">Hi! Thanks for reaching out 👋 Our starter plan is $29/mo. Want me to send you a detailed breakdown?</div>
-                            <span className="text-muted-foreground block text-right text-xs">Auto-replied in 8 seconds</span>
+                            <div className="rounded-(--radius) bg-background mt-1.5 w-3/5 border p-3 text-xs">New email from client detected. Should I draft a response?</div>
+                        </div>
+
+                        <div>
+                            <div className="rounded-(--radius) mb-1 ml-auto w-3/5 bg-blue-600 p-3 text-xs text-white">Yes, draft a professional response and schedule a follow-up reminder.</div>
+                            <span className="text-muted-foreground block text-right text-xs">Done ✓</span>
                         </div>
                     </div>
                 </div>
                 <div className="col-span-full border-y p-12">
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
-                        <div className="text-center">
-                            <p className="text-4xl font-bold lg:text-6xl">10x</p>
-                            <p className="text-muted-foreground mt-2">Faster Response Time</p>
-                        </div>
-                        <div className="hidden md:block h-16 w-px bg-border"></div>
-                        <div className="text-center">
-                            <p className="text-4xl font-bold lg:text-6xl">85%</p>
-                            <p className="text-muted-foreground mt-2">Tasks Automated</p>
-                        </div>
-                        <div className="hidden md:block h-16 w-px bg-border"></div>
-                        <div className="text-center">
-                            <p className="text-4xl font-bold lg:text-6xl">24/7</p>
-                            <p className="text-muted-foreground mt-2">Always Working</p>
-                        </div>
-                    </div>
+                    <p className="text-center text-4xl font-semibold lg:text-7xl">10x Faster Workflows</p>
                 </div>
                 <div className="relative col-span-full">
                     <div className="absolute z-10 max-w-lg px-6 pr-12 pt-6 md:px-12 md:pt-12">
                         <span className="text-muted-foreground flex items-center gap-2">
-                            <Activity className="size-4" />
-                            Worker Activity
+                            <Zap className="size-4" />
+                            Task Automation
                         </span>
 
                         <p className="my-8 text-2xl font-semibold">
-                            Watch your AI workers in action. <span className="text-muted-foreground">Tasks completed, leads captured, time saved.</span>
+                            Watch your productivity soar. <span className="text-muted-foreground">AI handles the repetitive work so you can focus on what matters.</span>
                         </p>
                     </div>
                     <MonitoringChart />
@@ -140,23 +115,22 @@ const Map = () => {
 
 const chartConfig = {
     tasks: {
-        label: 'Tasks Completed',
-        color: '#000000',
+        label: 'Tasks Automated',
+        color: '#2563eb',
     },
-    leads: {
-        label: 'Leads Captured',
-        color: '#6b7280',
+    manual: {
+        label: 'Manual Tasks',
+        color: '#60a5fa',
     },
 } satisfies ChartConfig
 
 const chartData = [
-    { day: 'Mon', tasks: 45, leads: 12 },
-    { day: 'Tue', tasks: 62, leads: 18 },
-    { day: 'Wed', tasks: 78, leads: 24 },
-    { day: 'Thu', tasks: 95, leads: 31 },
-    { day: 'Fri', tasks: 120, leads: 42 },
-    { day: 'Sat', tasks: 85, leads: 28 },
-    { day: 'Sun', tasks: 70, leads: 22 },
+    { month: 'Jan', tasks: 56, manual: 224 },
+    { month: 'Feb', tasks: 126, manual: 180 },
+    { month: 'Mar', tasks: 205, manual: 150 },
+    { month: 'Apr', tasks: 320, manual: 100 },
+    { month: 'May', tasks: 450, manual: 60 },
+    { month: 'Jun', tasks: 580, manual: 30 },
 ]
 
 const MonitoringChart = () => {
@@ -190,19 +164,19 @@ const MonitoringChart = () => {
                         />
                     </linearGradient>
                     <linearGradient
-                        id="fillLeads"
+                        id="fillManual"
                         x1="0"
                         y1="0"
                         x2="0"
                         y2="1">
                         <stop
                             offset="0%"
-                            stopColor="var(--color-leads)"
+                            stopColor="var(--color-manual)"
                             stopOpacity={0.8}
                         />
                         <stop
                             offset="55%"
-                            stopColor="var(--color-leads)"
+                            stopColor="var(--color-manual)"
                             stopOpacity={0.1}
                         />
                     </linearGradient>
@@ -215,17 +189,17 @@ const MonitoringChart = () => {
                 />
                 <Area
                     strokeWidth={2}
-                    dataKey="leads"
-                    type="monotone"
-                    fill="url(#fillLeads)"
+                    dataKey="manual"
+                    type="stepBefore"
+                    fill="url(#fillManual)"
                     fillOpacity={0.1}
-                    stroke="var(--color-leads)"
+                    stroke="var(--color-manual)"
                     stackId="a"
                 />
                 <Area
                     strokeWidth={2}
                     dataKey="tasks"
-                    type="monotone"
+                    type="stepBefore"
                     fill="url(#fillTasks)"
                     fillOpacity={0.1}
                     stroke="var(--color-tasks)"

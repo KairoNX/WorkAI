@@ -21,9 +21,41 @@ model User {
 
   // Relations
   workspaces WorkspaceMember[]
+  profile    UserProfile?
   
   @@index([clerkId])
   @@index([email])
+}
+
+// User profile with business context for AI personalization
+model UserProfile {
+  id                String   @id @default(cuid())
+  
+  // Business info
+  businessName      String?
+  businessType      String?  // agency, freelancer, startup, etc.
+  industry          String?
+  businessDescription String? @db.Text
+  targetAudience    String?
+  
+  // Work context
+  role              String?
+  teamSize          String?
+  mainGoals         String[] // array of goals
+  painPoints        String[] // array of pain points
+  tools             String[] // tools they use
+  
+  // Onboarding status
+  onboardingCompleted Boolean @default(false)
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
 }
 
 // Workspace for organizing AI workers
